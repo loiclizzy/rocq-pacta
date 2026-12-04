@@ -4,6 +4,11 @@
 
 > *Pacta sunt servanda*：约定必须遵守。你签核的定理，必须一直是你签核的那一个。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/project-zh-dark.png">
+  <img src="docs/images/project-zh-light.png" alt="rocq-pacta 的项目页：一个被审计的定理在等人签核；它依赖的声明（2 个供人阅读，6 个只有内核需要，7 个凭信任接受），以及 spec 如何构成" width="100%">
+</picture>
+
 LLM agent 写证明，内核检查证明，人只负责确认「定理说的是不是我想要的」。rocq-pacta 给这个人提供：
 
 1. 每个定理的**信任基**：陈述、它依赖的全部定义、证明用到的公理。这是人必须读的全部内容。

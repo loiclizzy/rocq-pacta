@@ -4,6 +4,11 @@
 
 > *Pacta sunt servanda* : les conventions doivent être respectées. Le théorème que vous avez signé doit rester exactement celui que vous avez signé.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/project-fr-dark.png">
+  <img src="docs/images/project-fr-light.png" alt="La page de projet de rocq-pacta : un théorème audité qui attend d'être signé, ce dont il dépend (2 déclarations à lire, 6 dont seul le noyau a besoin, 7 admises sur parole) et comment la spec est construite" width="100%">
+</picture>
+
 Des agents LLM écrivent les preuves, le noyau les vérifie, et une personne confirme seulement « ce que dit le théorème est-il bien ce que je veux ? ». rocq-pacta donne à cette personne :
 
 1. **La base de confiance** de chaque théorème : l'énoncé, toutes les définitions dont il dépend, et les axiomes utilisés par la preuve. C'est tout ce qu'une personne doit lire.

@@ -4,6 +4,11 @@
 
 > *Pacta sunt servanda*: agreements must be kept. The theorem you signed off must always remain the one you signed off.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/project-en-dark.png">
+  <img src="docs/images/project-en-light.png" alt="The rocq-pacta project page: one audited theorem waiting for sign-off, what it depends on (2 declarations for a person to read, 6 only the kernel needs, 7 taken on trust), and how the spec is built" width="100%">
+</picture>
+
 LLM agents write proofs, the kernel checks them, and a person only confirms "does the theorem say what I want?". rocq-pacta gives that person:
 
 1. **The trust base** of each theorem: the statement, every definition it depends on, and the axioms the proof uses. This is all a person has to read.
