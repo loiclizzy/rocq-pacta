@@ -1,0 +1,10 @@
+opam-version: "2.0"
+synopsis: "Kernel-level trust closure exporter for the Rocq Prover"
+description: "Vernacular command `Trust Dump` used by the rocq-pacta CLI."
+maintainer: "Xiaojie GUO"
+license: "MIT"
+depends: [
+  "dune" {>= "3.8"}
+  "rocq-runtime" {>= "9.1"}
+]
+build: ["dune" "build" "-p" name "-j" jobs]

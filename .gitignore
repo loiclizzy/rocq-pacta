@@ -1,0 +1,36 @@
+# plugin builds, one per toolchain
+_build/
+
+__pycache__/
+*.pyc
+
+# Rocq build products
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+.lia.cache
+.nia.cache
+.Makefile.coq.d
+Makefile.coq
+Makefile.coq.conf
+.coqdeps.d
+
+# rebuilt on demand, or one person's state; sign-offs, proposals and the log in .trust/ are tracked
+.trust/cache/
+.trust/workspaces/
+.trust/build/
+.trust/gate/
+.trust/prove/
+.trust/mutate/
+.trust/reading.json
+
+trust-report.json
+
+# editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

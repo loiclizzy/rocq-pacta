@@ -1,0 +1,35 @@
+# Template: not yet run on GitHub. Check the package versions before relying on it.
+#
+# The job fails until a person has signed every audited theorem
+# (bin/rocq-pacta sign) and committed .trust/signoffs.json.
+# It runs only when started by hand (Actions tab, "Run workflow"); in your own
+# project, replace workflow_dispatch with push and pull_request.
+name: trust
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 4.14.2
+
+      - name: Install Rocq
+        run: opam install -y dune rocq-core.9.2.0 rocq-stdlib
+
+      - name: Tests
+        run: opam exec -- python3 -m unittest discover -s tests -v
+
+      - name: Verify
+        run: opam exec -- bin/rocq-pacta verify -C example --report trust-report.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trust-report
+          path: trust-report.json

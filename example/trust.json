@@ -1,0 +1,9 @@
+{
+  "coqproject": "_CoqProject",
+  "theorems": ["Example.Check.sort_correct"],
+  "spec_modules": ["Example.Spec", "Example.Check"],
+  "subjects": ["Example.Sort.sort"],
+  "trusted_libraries": ["Corelib", "Stdlib"],
+  "allowed_axioms": [],
+  "agent_paths": ["theories/Sort.v", "theories/SortProofs.v", "theories/Examples.v"]
+}

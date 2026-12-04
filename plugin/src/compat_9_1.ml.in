@@ -1,0 +1,35 @@
+(* Rocq 9.0 and 9.1: [Assumptions] takes one reference and its term at a time. *)
+
+let term env gr = fst (UnivGen.fresh_global_instance env gr)
+
+let label = function
+  | Names.GlobRef.ConstRef kn -> Names.Constant.label kn
+  | Names.GlobRef.IndRef (mind, _) | Names.GlobRef.ConstructRef ((mind, _), _) ->
+    Names.MutInd.label mind
+  | Names.GlobRef.VarRef id -> Names.Label.of_id id
+
+let assumptions env (grs : Names.GlobRef.t list) =
+  let st = Conv_oracle.get_transp_state (Environ.oracle env) in
+  List.fold_left
+    (fun acc gr ->
+      let one =
+        Assumptions.assumptions ~add_opaque:false ~add_transparent:false
+          Library.indirect_accessor st gr (term env gr)
+      in
+      Printer.ContextObjectMap.union (fun _ a _ -> Some a) acc one)
+    Printer.ContextObjectMap.empty grs
+
+(* One walk for all of them. The walk only looks for references, so the
+   references are handed over as one (ill-typed) application: walking them one
+   at a time would visit what they share once per reference. *)
+let traverse env (grs : Names.GlobRef.t list) =
+  match grs with
+  | [] -> Names.GlobRef.Map_env.empty
+  | first :: rest ->
+    let all = Constr.mkApp (term env first, Array.of_list (List.map (term env) rest)) in
+    let _, deps, _ = Assumptions.traverse Library.indirect_accessor (label first) all in
+    deps
+
+(* A type with notations, implicit arguments and coercions spelled out. *)
+let pr_explicit env sigma ty =
+  Flags.with_option Flags.raw_print (fun () -> Printer.pr_ltype_env env sigma ty) ()

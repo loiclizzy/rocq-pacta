@@ -1,0 +1,14 @@
+(* Rocq 9.2 and later. *)
+
+let assumptions env (grs : Names.GlobRef.t list) =
+  let st = Conv_oracle.get_transp_state (Environ.oracle env) in
+  Assumptions.assumptions ~add_opaque:false ~add_transparent:false
+    Library.indirect_accessor st grs
+
+let traverse _env (grs : Names.GlobRef.t list) =
+  let _, deps, _ = Assumptions.traverse Library.indirect_accessor grs in
+  deps
+
+(* A type with notations, implicit arguments and coercions spelled out. *)
+let pr_explicit env sigma ty =
+  Printer.pr_ltype_env ~flags:(PrintingFlags.make_raw (PrintingFlags.current ())) env sigma ty

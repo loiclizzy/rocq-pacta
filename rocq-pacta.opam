@@ -1,0 +1,28 @@
+opam-version: "2.0"
+name: "rocq-pacta"
+version: "0.1.0"
+synopsis: "Pin and audit what a person must trust about machine-checked Rocq proofs"
+description: """
+You read what a theorem says; the kernel checks its proof. rocq-pacta shows
+the statement of each audited theorem and everything it rests on, records
+sign-offs, refuses changes that would alter a signed statement, and gives
+AI agents a private workspace whose changes reach the project only through
+a gate. Installing puts the `rocq-pacta` command in the switch, with its
+Rocq plugin compiled for that switch."""
+maintainer: "Xiaojie GUO"
+authors: "The rocq-pacta authors"
+license: "MIT"
+homepage: "https://github.com/loiclizzy/rocq-pacta"
+bug-reports: "https://github.com/loiclizzy/rocq-pacta/issues"
+dev-repo: "git+https://github.com/loiclizzy/rocq-pacta.git"
+depends: [
+  "ocaml"
+  "dune" {>= "3.8"}
+  "rocq-runtime" {>= "9.1"}
+]
+# Python 3.9 or newer is needed too. It is not a dependency: conf-python-3
+# would ask the system package manager for the newest Python even where a
+# good one is already there (macOS ships 3.9); the build step checks instead.
+available: os != "win32"
+build: ["python3" "tools/opam_install.py" "build"]
+install: ["python3" "tools/opam_install.py" "install" "%{share}%/rocq-pacta" "%{bin}%"]

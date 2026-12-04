@@ -1,0 +1,28 @@
+DECLARE PLUGIN "rocq-pacta.plugin"
+
+{
+open Stdarg
+}
+
+(* Trust Dump "out.json" thm1 thm2 ...
+   Writes the kernel-level facts about the given theorems to [out.json].
+   It is a query: it never changes the global environment. *)
+VERNAC COMMAND EXTEND TrustDump CLASSIFIED AS QUERY
+| [ "Trust" "Dump" string(file) ne_global_list(refs) ] ->
+  { Trust_main.dump file refs }
+END
+
+(* Trust Graph "out.json" "Lib1,Lib2" thm1 thm2 ...
+   Writes which objects of the named libraries the theorems depend on, and
+   through which other objects, proofs included. *)
+VERNAC COMMAND EXTEND TrustGraph CLASSIFIED AS QUERY
+| [ "Trust" "Graph" string(file) string(libraries) ne_global_list(refs) ] ->
+  { Trust_main.graph file libraries refs }
+END
+
+(* Trust Evidence "out.json" "thm1,thm2" ex1 ex2 ...
+   Writes what each example states and what its proof rests on. *)
+VERNAC COMMAND EXTEND TrustEvidence CLASSIFIED AS QUERY
+| [ "Trust" "Evidence" string(file) string(theorems) global_list(refs) ] ->
+  { Trust_main.evidence file theorems refs }
+END

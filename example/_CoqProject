@@ -1,0 +1,6 @@
+-Q theories Example
+theories/Spec.v
+theories/Sort.v
+theories/SortProofs.v
+theories/Check.v
+theories/Examples.v

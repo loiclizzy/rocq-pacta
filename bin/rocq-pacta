@@ -1,0 +1,26 @@
+#!/bin/sh
+# Launcher: runs the rocqpacta package next to this script with the system Python.
+# Follow symlinks first, so that a link to this file from a directory on PATH works.
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+here=$(cd "$(dirname "$self")/.." && pwd)
+# ROCQ_PACTA_CMD: how the tool was called, so that the commands it suggests can be copied.
+# Called through PATH (as after opam install), that is just its name.
+me=$0
+case $me in
+  */*) [ "$(command -v "${me##*/}" 2>/dev/null)" = "$me" ] && me=${me##*/} ;;
+esac
+# -I: the folder the command is typed in is not searched for modules, so a
+# project that happens to hold a `rocqpacta` folder cannot stand in for the tool.
+ROCQ_PACTA_CMD="$me" exec python3 -I -c '
+import sys
+sys.path.insert(0, sys.argv.pop(1))
+sys.argv[0] = "rocq-pacta"
+from rocqpacta.cli import main
+raise SystemExit(main())' "$here" "$@"

@@ -1,0 +1,29 @@
+(library
+ (name rocq_pacta_plugin)
+ (public_name rocq-pacta.plugin)
+ (flags :standard -rectypes -w -27 -alert -deprecated)
+ (libraries rocq-runtime.vernac))
+
+(rule
+ (targets g_trust.ml)
+ (deps
+  (:mlg g_trust.mlg))
+ (action
+  (chdir
+   %{project_root}
+   (run rocq pp-mlg %{deps}))))
+
+; The kernel's Assumptions interface changed between Rocq 9.1 and 9.2.
+; Depending on the rocq binary keeps the choice from being cached across
+; toolchains.
+
+(rule
+ (targets compat.ml)
+ (deps
+  (:script compat.sh)
+  (:old compat_9_1.ml.in)
+  (:new compat_9_2.ml.in))
+ (action
+  (with-stdout-to
+   compat.ml
+   (run sh %{script} %{bin:rocq} %{old} %{new}))))
